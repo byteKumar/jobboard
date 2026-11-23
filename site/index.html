@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreshRoles · Tech jobs from company career pages</title>
+  <meta name="description" content="Every software, data and AI job from thousands of company career pages. Internships, new grad and full-time. No sign-up. Updated every 2 hours.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23256f5b'/><path d='M9 17l5 5 9-12' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./">FreshRoles</a>
+      <p class="tagline">Tech jobs straight from company career pages. No sign-up, no redirects.</p>
+      <p class="updated" id="updated" aria-live="polite">Loading jobs…</p>
+    </div>
+  </header>
+
+  <div class="searchbar">
+    <div class="wrap search-row">
+      <label class="search">
+        <span class="sr">Search</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+        <input id="q" type="search" placeholder="Title, company or skill" autocomplete="off">
+      </label>
+      <button class="btn ghost filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filters">Filters <span id="activeCount" class="pill" hidden></span></button>
+    </div>
+  </div>
+
+  <main class="wrap layout">
+    <aside id="filters" class="filters" aria-label="Filters">
+      <div class="f-head">
+        <h2>Filters</h2>
+        <button class="link" id="reset">Reset</button>
+      </div>
+
+      <fieldset>
+        <legend>Field</legend>
+        <div class="chips" data-key="fl">
+          <button data-v="swe">Software</button>
+          <button data-v="data">Data</button>
+          <button data-v="ai">AI / ML</button>
+          <button data-v="infra">DevOps &amp; Infra</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Level</legend>
+        <div class="chips" data-key="lv">
+          <button data-v="intern">Internship</button>
+          <button data-v="entry">New grad / Entry</button>
+          <button data-v="mid">Mid</button>
+          <button data-v="senior">Senior</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Posted</legend>
+        <div class="chips single" data-key="age">
+          <button data-v="1">24 hours</button>
+          <button data-v="3">3 days</button>
+          <button data-v="7">Week</button>
+          <button data-v="">Month</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Where</legend>
+        <div class="chips" data-key="w">
+          <button data-v="remote">Remote</button>
+          <button data-v="hybrid">Hybrid</button>
+          <button data-v="onsite">On-site</button>
+        </div>
+        <div class="chips" data-key="co">
+          <button data-v="us">United States</button>
+          <button data-v="ca">Canada</button>
+        </div>
+        <label class="field">
+          <span>City or state</span>
+          <input id="loc" type="text" placeholder="Boston, NY, Texas" autocomplete="off">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Experience asked for</legend>
+        <select id="yrs" aria-label="Most years of experience asked for">
+          <option value="">Any</option>
+          <option value="0">0 years</option>
+          <option value="1">1 year or less</option>
+          <option value="2">2 years or less</option>
+          <option value="3">3 years or less</option>
+          <option value="5">5 years or less</option>
+        </select>
+        <p class="hint">Jobs that don't say are kept.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pay</legend>
+        <select id="pay" aria-label="Minimum yearly pay">
+          <option value="">Any pay</option>
+          <option value="60">$60k+</option>
+          <option value="80">$80k+</option>
+          <option value="100">$100k+</option>
+          <option value="120">$120k+</option>
+          <option value="150">$150k+</option>
+          <option value="200">$200k+</option>
+        </select>
+        <label class="check"><input type="checkbox" id="payListed"> Only jobs that list pay</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Visa &amp; clearance</legend>
+        <label class="check"><input type="checkbox" id="noRefusal"> Hide "no sponsorship" jobs</label>
+        <label class="check"><input type="checkbox" id="h1b"> Only companies with H-1B filings</label>
+        <label class="check"><input type="checkbox" id="noClear"> Hide clearance / US-citizen-only</label>
+        <p class="hint">H-1B filings are the company's certified software filings in US Department of Labor data, not a promise for this job.</p>
+      </fieldset>
+    </aside>
+
+    <section class="results" aria-label="Jobs">
+      <div class="results-head">
+        <p id="count" class="count"></p>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="new">Newest</option>
+            <option value="pay">Highest pay</option>
+          </select>
+        </label>
+      </div>
+      <ol id="list" class="list"></ol>
+      <div class="more-row"><button class="btn" id="more" hidden>Show more</button></div>
+      <p id="empty" class="empty" hidden>No jobs match these filters. Try removing one.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Jobs are read from public Greenhouse, Ashby, Lever, Workday and Oracle career boards, plus the Simplify, speedyapply and Hacker News new-grad lists. Every Apply link goes to the company's own page. Tags like level, years and sponsorship are read from the posting by simple rules and can be wrong, so check the posting.</p>
+  </footer>
+
+  <template id="card">
+    <li class="card">
+      <div class="card-main">
+        <a class="title" target="_blank" rel="noopener"></a>
+        <p class="meta"><span class="company"></span><span class="sep">·</span><span class="where"></span></p>
+        <p class="tags"></p>
+      </div>
+      <div class="card-side">
+        <span class="when"></span>
+        <a class="btn apply" target="_blank" rel="noopener">Apply</a>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

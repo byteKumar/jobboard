@@ -1,0 +1,46 @@
+# Every 2 hours: scrape all boards, then publish site/ (with fresh data/jobs.json) to GitHub Pages.
+# State between runs is the live site's own jobs.json (set the SITE_URL repo variable after the
+# first deploy, e.g. https://<user>.github.io/jobboard).
+name: Scrape and deploy
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scraper/**', 'data/**', '.github/workflows/scrape.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Classifier tests
+        run: npm test
+      - name: Scrape
+        env:
+          PREV_URL: ${{ vars.SITE_URL && format('{0}/data/jobs.json', vars.SITE_URL) || '' }}
+        run: node scraper/run.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+{
+  "name": "jobboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tech job board: scrapes public company career boards every 2 hours, no sign-up.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "discover": "node scripts/discover-boards.js",
+    "scrape": "node scraper/run.js",
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8080 --directory site"
+  }
+}
