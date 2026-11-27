@@ -259,6 +259,7 @@ async function main() {
   const count = (key) => jobs.reduce((m, j) => ([].concat(j[key]).forEach((v) => (m[v] = (m[v] || 0) + 1)), m), {});
   const out = {
     generated: new Date().toISOString(),
+    sha: env.BUILD_SHA || null, // commit that built this file; the workflow redeploys when the code is newer
     stats: {
       jobs: jobs.length,
       companies: new Set(jobs.map((j) => j.c)).size,

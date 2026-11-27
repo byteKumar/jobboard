@@ -6,7 +6,8 @@
 #   - GitHub's own schedule below: a backup, since GitHub often runs it hours late or skips it
 #   - pushes to the code or site
 # Whichever arrives second inside 80 minutes of the last update is skipped, so the two clocks
-# don't double the scraping.
+# don't double the scraping, unless the live site was built from older code: GitHub keeps only
+# one waiting run per group, so a timer run can replace a queued push run and must deploy it.
 name: Scrape and deploy
 
 on:
@@ -46,10 +47,11 @@ jobs:
           FORCE: ${{ github.event_name == 'push' || inputs.force == true }}
         run: |
           if [ "$FORCE" = "true" ] || [ -z "$SITE_URL" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          generated=$(curl -fsS "$SITE_URL/data/jobs.json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).generated)}catch{console.log("")}})') || generated=""
+          read -r generated live_sha < <(curl -fsSL "$SITE_URL/data/jobs.json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(j.generated||"",j.sha||"none")}catch{console.log(" none")}})') || true
           age=$(( ( $(date +%s) - $(date -d "${generated:-1970-01-01}" +%s) ) / 60 ))
-          echo "Live data is $age minutes old (generated ${generated:-never})"
-          if [ "$age" -lt 80 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Fresh enough: skipping this run"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+          echo "Live data is $age minutes old (generated ${generated:-never}), built from ${live_sha:-none}; this run is $GITHUB_SHA"
+          if [ "$live_sha" != "$GITHUB_SHA" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; echo "Live site runs older code: deploying"
+          elif [ "$age" -lt 80 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Fresh enough: skipping this run"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
       - if: steps.fresh.outputs.skip != 'true'
         uses: actions/checkout@v4
       - if: steps.fresh.outputs.skip != 'true'
@@ -63,6 +65,7 @@ jobs:
         if: steps.fresh.outputs.skip != 'true'
         env:
           PREV_URL: ${{ vars.SITE_URL && format('{0}/data/jobs.json', vars.SITE_URL) || '' }}
+          BUILD_SHA: ${{ github.sha }}
         run: node scraper/run.js
       - if: steps.fresh.outputs.skip != 'true'
         uses: actions/configure-pages@v5
