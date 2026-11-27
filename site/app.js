@@ -13,10 +13,13 @@
   /* ---------- state <-> URL ---------- */
   const state = {
     q: '', loc: '', fl: [], lv: [], w: [], co: [], age: '', yrs: '', pay: '', payListed: false,
-    noRefusal: false, h1b: false, noClear: false, sort: 'new',
+    noRefusal: false, h1b: false, noClear: false, noAcct: false, ex: '', sort: 'new',
   };
   const LISTS = ['fl', 'lv', 'w', 'co'];
-  const BOOLS = ['payListed', 'noRefusal', 'h1b', 'noClear'];
+  const BOOLS = ['payListed', 'noRefusal', 'h1b', 'noClear', 'noAcct'];
+  // Greenhouse, Ashby and Lever application forms open without making an account.
+  const NO_ACCOUNT = /(^|\.)greenhouse\.io\/|[?&]gh_jid=|jobs\.ashbyhq\.com\/|jobs\.lever\.co\//i;
+  const noAccount = (j) => j._na ?? (j._na = ['greenhouse', 'ashby', 'lever'].includes(j.src) || NO_ACCOUNT.test(j.u));
   function readURL() {
     const u = new URLSearchParams(location.search);
     for (const k of Object.keys(state)) {
@@ -38,6 +41,7 @@
   function syncControls() {
     $('#q').value = state.q;
     $('#loc').value = state.loc;
+    $('#ex').value = state.ex;
     $('#yrs').value = state.yrs;
     $('#pay').value = state.pay;
     $('#sort').value = state.sort;
@@ -49,7 +53,7 @@
         b.setAttribute('aria-pressed', on);
       });
     });
-    const active = ['loc', 'yrs', 'pay', 'age'].filter((k) => state[k]).length + LISTS.reduce((n, k) => n + state[k].length, 0) + BOOLS.filter((k) => state[k]).length;
+    const active = ['loc', 'yrs', 'pay', 'age', 'ex'].filter((k) => state[k]).length + LISTS.reduce((n, k) => n + state[k].length, 0) + BOOLS.filter((k) => state[k]).length;
     $('#activeCount').hidden = !active;
     $('#activeCount').textContent = active;
   }
@@ -69,10 +73,11 @@
     const debounced = (fn) => () => (clearTimeout(t), (t = setTimeout(fn, 120)));
     $('#q').addEventListener('input', debounced(() => ((state.q = $('#q').value), update())));
     $('#loc').addEventListener('input', debounced(() => ((state.loc = $('#loc').value), update())));
+    $('#ex').addEventListener('input', debounced(() => ((state.ex = $('#ex').value), update())));
     for (const id of ['yrs', 'pay', 'sort']) $(`#${id}`).addEventListener('change', (e) => ((state[id] = e.target.value), update()));
     for (const id of BOOLS) $(`#${id}`).addEventListener('change', (e) => ((state[id] = e.target.checked), update()));
     $('#reset').addEventListener('click', () => {
-      Object.assign(state, { q: '', loc: '', fl: [], lv: [], w: [], co: [], age: '', yrs: '', pay: '', payListed: false, noRefusal: false, h1b: false, noClear: false, sort: 'new' });
+      Object.assign(state, { q: '', loc: '', fl: [], lv: [], w: [], co: [], age: '', yrs: '', pay: '', payListed: false, noRefusal: false, h1b: false, noClear: false, noAcct: false, ex: '', sort: 'new' });
       update();
     });
     $('#more').addEventListener('click', () => ((shown += PAGE), render()));
@@ -110,6 +115,7 @@
     const pay = state.pay ? +state.pay : 0;
     const set = (a) => (a.length ? new Set(a) : null);
     const fl = set(state.fl), lv = set(state.lv), w = set(state.w), co = set(state.co);
+    const hide = state.ex.toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
 
     filtered = data.jobs.filter((j) => {
       if (fl && !j.fl.some((x) => fl.has(x))) return false;
@@ -123,6 +129,11 @@
       if (state.noRefusal && j.sp === 'n') return false;
       if (state.h1b && !data.companies[j.c]) return false;
       if (state.noClear && j.cl) return false;
+      if (state.noAcct && !noAccount(j)) return false;
+      if (hide.length) {
+        const c = j.c.toLowerCase();
+        if (hide.some((x) => c.includes(x))) return false;
+      }
       if (locOk && !locOk(j.l) && !(j.w === 'remote' && /remote/i.test(state.loc))) return false;
       if (words.length) {
         const hay = j._hay || (j._hay = `${j.t} ${j.c} ${j.l} ${(j.k || []).join(' ')}`.toLowerCase());
@@ -178,6 +189,7 @@
     if (j.sp === 'y') tags.append(tag('Sponsors visas', 'good', 'The posting says visa sponsorship is available'));
     if (j.sp === 'n') tags.append(tag('No sponsorship', 'warn', 'The posting says it will not sponsor a visa'));
     if (j.cl) tags.append(tag('Clearance / US citizen', 'warn', 'The posting asks for a security clearance or US citizenship'));
+    if (noAccount(j)) tags.append(tag('No account needed', '', 'Greenhouse, Ashby or Lever: the application form opens without signing up'));
     const h = data.companies[j.c];
     if (h && j.sp !== 'n') tags.append(tag(`H-1B: ${h.toLocaleString()} filings`, '', 'Certified software H-1B filings by this company in US Department of Labor data (FY2025-26)'));
     return li;

@@ -13,7 +13,7 @@ const FIELD_RULES = {
 };
 // "Engineer" alone counts as software unless the title names another kind of engineering.
 const PLAIN_ENGINEER = /\bengineer(ing)?\b/i;
-const NOT_SOFTWARE = /\b(mechanical|electrical|civil|chemical|hardware|manufacturing|process|structural|facilit(y|ies)|hvac|field service|rf|analog|asic|fpga|optical|photonics|materials|environmental|petroleum|biomedical|industrial|maintenance|construction|technician|mechatronics|thermal|silicon|chip|circuit|physical design|design verification|soc design|loads|stress|airframe|flight test|vehicle dynamics|launch|test pilot|propulsion|avionics|power|substation|geotechnical|aerospace|packaging|validation engineer|quality engineer|supplier|reliability engineer,? (mechanical|electrical)|sales|pre-?sales|customer success|support engineer|recruit)/i;
+const NOT_SOFTWARE = /\b(mechanical|electrical|civil|chemical|hardware|manufacturing|process|structural|facilit(y|ies)|hvac|field service|rf|analog|asic|fpga|optical|photonics|materials|environmental|petroleum|biomedical|industrial|maintenance|construction|technician|mechatronics|thermal|silicon|chip|circuit|fluids?|certification engineer|mission reliability|cmm|cnc|plc|product design engineer|design engineer|\bcad\b|applications? engineer|field application|physical design|design verification|soc design|loads|stress|airframe|flight test|vehicle dynamics|launch|test pilot|propulsion|avionics|power|substation|geotechnical|aerospace|packaging|validation engineer|quality engineer|supplier|reliability engineer,? (mechanical|electrical)|sales|pre-?sales|customer success|support engineer|recruit)/i;
 const NOT_TECH = /\b(recruit(er|ing)|talent acquisition|sourcer|account executive|sales (manager|representative|development)|marketing|legal|counsel|paralegal|attorney|accountant|accounting|payroll|nurse|physician|pharmac|teacher|driver|warehouse|cashier|barista|cook|chef|server|retail|store manager|office manager|executive assistant|administrative assistant|receptionist|hr (generalist|business partner)|people partner|copywriter|content writer|social media|graphic designer|customer service|call center)\b|\bearn \$|recording videos|research participants?|\b(pathologist|radiologist|dermatologist|physician|tutor|annotator|ai trainer|rater|transcriptionist)s?\b|freelance (writer|expert|editor)|(writing|domain|subject[- ]matter) expert\b/i;
 
 export function fieldsOf(title) {
@@ -23,7 +23,7 @@ export function fieldsOf(title) {
   // "Engineering Manager", "Engineer II, Payments": software unless it names another engineering.
   if (!out.length && PLAIN_ENGINEER.test(t) && !NOT_SOFTWARE.test(t)) out.push('swe');
   // A software title that also names hardware ("Embedded Software Engineer, Power") stays software.
-  if (out.length === 1 && out[0] === 'swe' && NOT_SOFTWARE.test(t) && !/\b(software|developer|programmer|firmware)\b/i.test(t)) return [];
+  if (out.length === 1 && out[0] === 'swe' && NOT_SOFTWARE.test(t) && !/\b(software|developer|firmware)\b/i.test(t)) return [];
   // "Data Analyst Intern" at a non-tech place is still a data role; "analytics" alone needs a tech-ish noun.
   if (out.includes('data') && /^\s*analytics\s*$/i.test(t)) return [];
   return out;

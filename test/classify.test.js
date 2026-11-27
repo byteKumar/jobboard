@@ -106,6 +106,10 @@ test('sponsorship and clearance', () => {
 
 test('country and workplace', () => {
   assert.equal(countryOf('San Francisco, CA'), 'us');
+  assert.equal(countryOf('Fort Worth, Texas'), 'us');
+  assert.equal(countryOf('Washington D.C. (Remote)'), 'us');
+  assert.equal(countryOf('Sofia, Bulgaria (Remote)'), 'other');
+  assert.equal(countryOf('Kfar Saba'), 'other');
   assert.equal(countryOf('Toronto, ON'), 'ca');
   assert.equal(countryOf('London, UK'), 'other');
   assert.equal(countryOf('Remote (US); Toronto'), 'us');
@@ -124,6 +128,13 @@ test('gig and non-software titles are dropped', () => {
   for (const t of ['Earn $70 Recording Videos at Home for AI', 'Radiologist - AI Research Participants', 'Ground Loads Engineer, Air Vehicles', 'Freelance Writer - AI Training'])
     assert.deepEqual(fieldsOf(t), [], t);
   assert.deepEqual(fieldsOf('Silicon Design Engineer'), []);
+  for (const t of ['Vehicle Fluids Engineer I', 'CMM Programmer (Starship)', 'Product Design Engineer (Early Career)', 'New Grad 2027 - Certification Engineer I', 'Applications Engineer'])
+    assert.deepEqual(fieldsOf(t), [], t);
+  assert.deepEqual(fieldsOf('Software Applications Engineer'), ['swe']);
   assert.equal(clearanceOf('Employee Polygraph Protection Act (EPPA) Poster'), false);
   assert.equal(clearanceOf('Requires TS/SCI with full-scope polygraph'), true);
+});
+
+test('US towns that share a name with foreign cities stay US', () => {
+  for (const l of ['Lima, OH', 'Athens, GA', 'Valencia, CA', 'Cairo, IL', 'Peru, IN', 'Naperville, IL']) assert.equal(countryOf(l), 'us', l);
 });
