@@ -150,6 +150,8 @@ const REFUSALS = [
   /without\s+(?:the\s+need\s+for\s+|requiring\s+|need\s+of\s+)?(?:current\s+or\s+future\s+|now\s+or\s+in\s+the\s+future\s+)?(?:employer\s+|visa\s+|immigration\s+)?sponsorship/i,
   /(?:now\s+or\s+in\s+the\s+future|currently\s+or\s+in\s+the\s+future)[^.]{0,40}(?:require|need)[^.]{0,30}sponsorship/i,
   /\b(?:opt|cpt|stem opt)\b[^.]{0,40}\bnot\s+(?:be\s+)?(?:accepted|eligible|supported|considered)/i,
+  // "may not be able to employ candidates with certain visa categories, or support future F-1 or H-1B sponsorship" (Roblox)
+  /\bmay\s+not\s+be\s+able\s+to\s+(?:employ|hire|support|sponsor|offer|provide)[^\n]{0,200}?(?:sponsorship|h-?1b|visa)/i, // spans "U.S." periods
 ];
 const OFFERS = /(?:visa|h-?1b|immigration)\s+sponsorship\s+(?:is\s+)?(?:available|provided|offered|supported)|(?:we|will|can|able to|happy to|open to)\s+(?:provide\s+|offer\s+)?sponsor(?:ship)?\s+(?:visas?|h-?1b|work)|sponsorship\s+(?:is\s+)?available|offers?\s+(?:visa\s+|h-?1b\s+)?sponsorship/i;
 const CLEARANCE = /\b(security clearance|secret clearance|top secret|ts\/sci|ts\/ sci|clearance (is )?required|active clearance|dod clearance|public trust clearance|(?:ci|full[- ]scope|lifestyle) polygraph|polygraph (?:exam|examination|is required|required)|u\.?\s?s\.?\s+citizen(ship)?\s+(is\s+)?(required|is a requirement)|must\s+(be\s+)?(a\s+)?u\.?\s?s\.?\s+citizens?|requires?\s+u\.?\s?s\.?\s+citizenship|only u\.?s\.? citizens)/i;

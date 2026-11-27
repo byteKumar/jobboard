@@ -98,6 +98,7 @@ test('sponsorship and clearance', () => {
   assert.equal(sponsorshipOf('Candidates must be authorized to work in the US without sponsorship now or in the future.'), 'no');
   assert.equal(sponsorshipOf('Visa sponsorship is available for this position.'), 'yes');
   assert.equal(sponsorshipOf('Great benefits.'), null);
+  assert.equal(sponsorshipOf('Please note the Company may not be able to employ candidates who have United States work authorization related to certain U.S. visa categories, or support future F-1 or H-1B sponsorship at this time.'), 'no');
   assert.equal(sponsorshipOf('', 'Offers Sponsorship'), 'yes');
   assert.equal(sponsorshipOf('', 'Does Not Offer Sponsorship'), 'no');
   assert.equal(clearanceOf('Must be a U.S. citizen with an active Secret clearance.'), true);
