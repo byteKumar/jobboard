@@ -44,6 +44,27 @@ npm run discover              # refresh data/boards.json from the Simplify lists
 4. Settings -> Secrets and variables -> Actions -> Variables: add `SITE_URL` = the Pages URL
    (e.g. `https://<user>.github.io/jobboard`), so later runs keep state.
 
+## The 2-hour timer
+
+GitHub's own schedule is best effort: in the first week it ran every 7-12 hours, not every 2.
+So an outside timer (cron-job.org, free) calls GitHub's "run workflow" API every 2 hours.
+GitHub's schedule stays as a backup, and any run within 80 minutes of the last update is
+skipped, so the two never double up.
+
+1. **Token** (GitHub -> Settings -> Developer settings -> Fine-grained tokens -> Generate new):
+   name `jobboard timer`, Repository access: Only select repositories -> `jobboard`,
+   Permissions -> Repository -> Actions: Read and write. Nothing else.
+2. **cron-job.org** -> Create cronjob:
+   - URL: `https://api.github.com/repos/byteKumar/jobboard/actions/workflows/scrape.yml/dispatches`
+   - Schedule: every 2 hours (Custom: minute `0`, every 2nd hour)
+   - Advanced -> Request method: `POST`
+   - Headers: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`,
+     `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json`
+   - Request body: `{"ref":"main"}`
+   - Test run: GitHub answers `204 No Content` and a run appears under Actions.
+
+When the token expires, make a new one and paste it into the same cron job.
+
 ## Files
 
 | Path | What |
