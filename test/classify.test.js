@@ -40,6 +40,43 @@ test('levels', () => {
   assert.equal(levelOf('Internal Tools Engineer'), 'mid');
 });
 
+test('a rank word beats a trailing "I"', () => {
+  // Rocket Lab, Samsara, Braze and Axon name a senior rank with a level I.
+  for (const t of ['Senior Software Engineer I', 'Sr. Software Engineer I', 'Sr Software Engineer I, Forward Deployed Engineering', 'Senior Analytics Engineer I', 'Senior Security Engineer 1, Platform', 'Sr Software Engineer I/II, Operational AI'])
+    assert.equal(levelOf(t), 'senior', t);
+  // New-grad phrases still win, and "Member of Technical Staff" is not a rank.
+  assert.equal(levelOf('Engineer New Grad - Edge Systems Architecture'), 'entry');
+  assert.equal(levelOf('Member of Technical Staff - Applied Scientist I'), 'entry');
+  assert.equal(levelOf('AI Labs Rotational Fellow'), 'entry');
+  assert.equal(levelOf('Site Reliability Engineer I (SRE)'), 'entry');
+});
+
+test('"campus" is a new-grad signal only as campus hiring', () => {
+  assert.equal(levelOf('Solutions Engineer – State, Local, Educational (SLED) Campus Security', 5), 'mid');
+  assert.notEqual(levelOf('Campus Infrastructure Project Manager'), 'entry');
+  assert.equal(levelOf('Software Engineer, Campus Hire 2027'), 'entry');
+  assert.equal(levelOf('Software Engineer (University/Campus Recruiting)'), 'entry');
+  assert.equal(levelOf('Software Engineer - College Hire'), 'entry');
+});
+
+test('level ladders are not read as level I', () => {
+  // Captivation's posting asks 14 years; the "1" in "1/2/3" must not make it entry.
+  const captivation = 'Software Engineer 1/2/3 (Hybrid) - JavaScript/React/Angular/Java/Linux';
+  assert.equal(yearsOf(`${captivation}. Minimum Qualifications: Bachelor's degree. 14 years of experience architecting, developing, and maintaining software solutions`), 14);
+  assert.equal(levelOf(captivation, 14), 'senior');
+  assert.equal(levelOf('AI Engineer I/II/III', 3), 'mid');
+  assert.equal(levelOf('Application Developer Analyst Levels 1–2', 1), 'entry');
+  // No years stated: the posting is open at the entry rung.
+  assert.equal(levelOf('Software Engineer 1/2'), 'entry');
+  assert.equal(levelOf('Web Developer 1 or 2'), 'entry');
+  assert.equal(levelOf('Systems Test Engineer (I-III)'), 'entry');
+  assert.equal(levelOf('Junior to Senior Fullstack Engineer multiple positions'), 'entry');
+  // Not ladders.
+  assert.equal(levelOf('Software Engineer I - Data Platform'), 'entry');
+  assert.equal(levelOf('CFD Engineer III/IV - Weapons Performance', 5), 'senior');
+  assert.equal(levelOf('Plumbing Engineer II - IV'), 'mid');
+});
+
 test('years of experience', () => {
   assert.equal(yearsOf('About us: founded 15 years ago. Requirements: 3+ years of professional software experience. 1+ years with Go'), 3);
   assert.equal(yearsOf('You have 2-4 years of experience building web apps'), 2);

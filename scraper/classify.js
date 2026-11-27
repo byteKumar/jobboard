@@ -32,9 +32,25 @@ export function fieldsOf(title) {
 /* ---------------- level ---------------- */
 
 const INTERN = /\b(intern|interns|internship|co-?op|summer (20\d\d|associate|analyst)|apprentice(ship)?|externship|placement student|working student)\b/i;
-const NEW_GRAD = /\b(new ?grad(uate)?|university (grad(uate)?|hire|recruiting)|recent grad(uate)?|graduate (engineer|developer|program|software)|early[- ]career|entry[- ]level|junior|jr\.?|associate (software|data|engineer|developer|machine|ml|ai|security|cloud)|(engineer|developer|scientist|analyst) (i|1)\b|level (i|1)\b|campus|college hire|20(2[6-8]) (start|grad)|class of 20\d\d|rotational|residency|fellowship)/i;
+// Phrases that only a new-grad posting uses. They win over any seniority word in the title.
+// "Campus" counts only as "campus hire" or "campus recruiting", not "Campus Security".
+const NEW_GRAD = /\b(new ?grad(uate)?|(university|campus|college) (grad(uate)?s?|hires?|hiring|recruit(ing|ment)?)\b|recent grad(uate)?|graduate (engineer|developer|program|software)|early[- ]career|entry[- ]level|20(2[6-8]) (start|grad)|class of 20\d\d)/i;
+// Weaker entry hints: a rank word beats them, so "Senior Software Engineer I" is senior.
+const ENTRY_HINT = /\b(junior|jr\.?|associate (software|data|engineer|developer|machine|ml|ai|security|cloud)|(engineer|developer|scientist|analyst) (i|1)\b|level (i|1)\b|rotational|residency|fellowship)/i;
+// Rank words that outrank an entry hint. "Member of Technical Staff" is a generic title, not a rank.
+const SENIOR_RANK = /\b(senior|sr|(?<!technical )staff|principal|lead|distinguished)\b/i;
 const SENIOR = /\b(senior|sr\.?|staff|principal|lead|leader|manager|director|head of|vp|vice president|architect|distinguished|fellow|chief|expert|(engineer|developer|scientist) (iii|iv|v|3|4|5)\b|tech lead)/i;
 const MID = /\b((engineer|developer|scientist|analyst) (ii|2)\b|mid[- ]level|intermediate)/i;
+// A ladder that starts at the entry rung: "Software Engineer 1/2/3", "Engineer (I-III)", "Developer 1 or 2",
+// "Levels 1–2", "Junior to Senior". The posting spans levels, so the rung numbers say nothing on their own.
+const RUNG_SEP = String.raw`\s*(?:\/|-|–|—|&|,|\bor\b|\bto\b)\s*`;
+const ENTRY_LADDER = new RegExp(
+  String.raw`(?<=\b(?:engineer|developer|programmer|scientist|analyst|levels?)\s*\(?\s*)(?:i|1)(?:${RUNG_SEP}(?:ii|iii|iv|v|2|3|4|5)\b)+` +
+    String.raw`|\bjunior(?:${RUNG_SEP}(?:mid(?:[- ]level)?|intermediate|senior)\b)+`,
+  'gi',
+);
+
+const byYears = (years) => (years <= 2 ? 'entry' : years <= 5 ? 'mid' : 'senior');
 
 /**
  * Minimum years of experience the posting asks for, or null.
@@ -61,12 +77,19 @@ export function yearsOf(text) {
 
 /** intern | entry | mid | senior */
 export function levelOf(title, years, list) {
-  const t = String(title || '');
-  if (INTERN.test(t) || list === 'intern') return 'intern';
+  const raw = String(title || '');
+  if (INTERN.test(raw) || list === 'intern') return 'intern';
+  // Read a ladder's rungs out of the title, then judge the rest of it.
+  const t = raw.replace(ENTRY_LADDER, ' ');
+  const ladder = t !== raw;
   if (NEW_GRAD.test(t)) return 'entry';
+  if (SENIOR_RANK.test(t)) return 'senior';
+  // A ladder that starts at the entry rung: the years asked decide, else it is open at the entry rung.
+  if (ladder) return years != null ? byYears(years) : 'entry';
+  if (ENTRY_HINT.test(t)) return 'entry';
   if (SENIOR.test(t)) return 'senior';
   if (MID.test(t)) return years != null && years >= 6 ? 'senior' : 'mid';
-  if (years != null) return years <= 2 ? 'entry' : years <= 5 ? 'mid' : 'senior';
+  if (years != null) return byYears(years);
   if (list === 'newgrad') return 'entry';
   return 'mid'; // plain "Software Engineer" with no years stated: shown under mid and as "years not stated"
 }
