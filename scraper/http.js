@@ -71,7 +71,11 @@ export async function robotsAllowed(url) {
 }
 
 // Workday rate-limits across all its tenants (nvidia.wd5..., intel.wd1...) at once, so every
-// *.myworkdayjobs.com request shares one queue with its own spacing (fetch.workday_delay_ms).
+// *.myworkdayjobs.com request shares one queue with its own spacing (workday_delay_ms): 1.2 s,
+// at most 50 a minute (0.6 s until 2026-11-29). Note: since at least 2026-11-23 Workday's Cloudflare
+// answers most of this scraper's requests with 429 whatever the pace or network (the same request
+// from curl gets 200), so pacing and backoff only keep the run from pressing on; they don't fix it.
+export const WORKDAY_DELAY_MS = 1200;
 const paceKey = (host) => (/\.myworkdayjobs\.com$/i.test(host) ? 'workday' : host);
 async function waitHost(host) {
   const key = paceKey(host);
@@ -82,16 +86,27 @@ async function waitHost(host) {
     if (next <= now) break;
     await new Promise((r) => setTimeout(r, next - now));
   }
-  hostNext.set(key, Date.now() + (key === 'workday' ? CFG.workday_delay_ms ?? 600 : CFG.per_host_delay_ms));
+  hostNext.set(key, Date.now() + (key === 'workday' ? CFG.workday_delay_ms ?? WORKDAY_DELAY_MS : CFG.per_host_delay_ms));
 }
 
 // Workday answers a burst with a block of several minutes. Short per-request retries all fail inside
-// it, so on a 429 the whole Workday queue waits 15s, 30s, 60s, 120s (reset after a success), within a
-// per-run budget so a long block can't stall the run.
-// If Workday refuses the first requests of a run outright (no success at all after 2 waits), it is
-// blocking this client, not pacing it: the rest of the run skips Workday at once.
-const workday = { strikes: 0, waited: 0, ok: 0, blocked: false };
+// it, so on a 429 the whole Workday queue waits 15s, 30s, 60s, 120s (workday_backoff_ms doubling,
+// reset after a success), within a per-run budget (workday_backoff_budget_ms) so a long block can't
+// stall the run.
+// Workday stops for the rest of the run, and no more requests are sent to it, when:
+//   - it refuses the first requests outright (no success at all after 2 waits): it is blocking this
+//     client, not pacing it;
+//   - the budget is spent and it still answers 429. Before 2026-11-29 each remaining board still
+//     sent its request into the 429, about 400 of them in 4 minutes on 2026-11-27.
+const workday = { strikes: 0, waited: 0, ok: 0, blocked: false, reason: '' };
 export const workdayState = workday;
+
+function stopWorkday(reason) {
+  if (workday.blocked) return;
+  workday.blocked = true;
+  workday.reason = reason;
+  log(`  Workday ${reason}: skipping Workday for the rest of this run`);
+}
 
 function retryAfterMs(h) {
   if (!h) return null;
@@ -109,9 +124,13 @@ export async function politeFetch(url, opts = {}) {
     throw new RobotsBlocked(`robots.txt disallows ${url}`);
   }
   const host = new URL(url).host;
+  const isWorkday = paceKey(host) === 'workday';
+  const skipWorkday = () => new Error(`Workday skipped for the rest of this run (${workday.reason})`);
   for (let attempt = 0; ; attempt++) {
-    if (workday.blocked && paceKey(host) === 'workday') throw new Error('Workday is refusing our requests this run (HTTP 429 from Cloudflare); skipped');
+    if (isWorkday && workday.blocked) throw skipWorkday();
     await waitHost(host);
+    // Checked again: Workday may have been stopped while this request waited its turn.
+    if (isWorkday && workday.blocked) throw skipWorkday();
     stats.requests++;
     let res;
     try {
@@ -130,7 +149,6 @@ export async function politeFetch(url, opts = {}) {
       await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
       continue;
     }
-    const isWorkday = paceKey(host) === 'workday';
     if (res.ok) {
       if (isWorkday) {
         workday.strikes = 0;
@@ -139,13 +157,11 @@ export async function politeFetch(url, opts = {}) {
       return res;
     }
     if (isWorkday && res.status === 429) {
-      const wait = Math.max(retryAfterMs(res.headers.get('retry-after')) ?? 0, 15000 * 2 ** Math.min(workday.strikes, 3));
-      if (!workday.ok && workday.strikes >= 2) workday.blocked = true;
-      if (workday.blocked || attempt >= (CFG.workday_max_retries ?? 6) || workday.waited + wait > (CFG.workday_backoff_budget_ms ?? 300000)) {
-        if (workday.blocked && !workday.logged) {
-          workday.logged = true;
-          log('  Workday refused every request so far (HTTP 429 from Cloudflare): skipping Workday for this run');
-        }
+      const wait = Math.max(retryAfterMs(res.headers.get('retry-after')) ?? 0, (CFG.workday_backoff_ms ?? 15000) * 2 ** Math.min(workday.strikes, 3));
+      if (!workday.ok && workday.strikes >= 2) stopWorkday('refused every request so far (HTTP 429)');
+      else if (workday.waited + wait > (CFG.workday_backoff_budget_ms ?? 300000))
+        stopWorkday(`still answered HTTP 429 after ${Math.round(workday.waited / 1000)}s of backoff`);
+      if (workday.blocked || attempt >= (CFG.workday_max_retries ?? 6)) {
         stats.errors++;
         throw new Error(`HTTP 429 for ${url} (Workday still rate-limiting after ${Math.round(workday.waited / 1000)}s of backoff this run)`);
       }

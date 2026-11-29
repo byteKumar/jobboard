@@ -69,6 +69,16 @@ export function isUS(location) {
   return v.includes(true) ? true : v.includes(false) ? false : null;
 }
 
+/**
+ * Which Workday group a run reads: the one after the last run's, so every group gets its turn
+ * however far apart the runs are. Picking it from the clock (one group per 2-hour slot) read only
+ * groups 1 and 4 from 2026-11-27 to 11-29, when runs came about 9 hours apart.
+ */
+export function nextWorkdayGroup(prevGroup, slices, now = Date.now()) {
+  if (Number.isInteger(prevGroup) && prevGroup >= 0) return (prevGroup + 1) % slices;
+  return Math.floor(now / (2 * 3600e3)) % slices; // no earlier run on record: fall back to the clock
+}
+
 export async function pool(items, n, fn) {
   const out = new Array(items.length);
   let i = 0;

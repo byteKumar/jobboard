@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BOARD_FETCHERS, LIST_FETCHERS, fetchDetail } from './fetchers.js';
 import { stats, workdayState } from './http.js';
-import { log, pool, normCompany } from './util.js';
+import { log, pool, normCompany, nextWorkdayGroup } from './util.js';
 import { fieldsOf, levelOf, yearsOf, salaryOf, sponsorshipOf, clearanceOf, countryOf, workplaceOf, skillsOf } from './classify.js';
 import { canonUrl, titleKey } from './dedupe.js';
 
@@ -69,8 +69,8 @@ function h1bLookup() {
 }
 
 /** Workday boards are many and rate-limited, so each run takes one group of them in turn. */
-function workdaySlice(boards) {
-  const turn = Math.floor(NOW / (2 * 3600e3)) % SLICES;
+function workdaySlice(boards, prevGroup) {
+  const turn = nextWorkdayGroup(prevGroup, SLICES, NOW);
   return { turn, boards: boards.filter((_, i) => i % SLICES === turn) };
 }
 
@@ -99,7 +99,7 @@ async function main() {
 
   const byPlatform = {};
   for (const b of boards) (byPlatform[b.platform] ||= []).push(b);
-  const wd = workdaySlice(byPlatform.workday || []);
+  const wd = workdaySlice(byPlatform.workday || [], prev.stats?.workdayGroup);
   byPlatform.workday = wd.boards;
   const todo = Object.entries(byPlatform)
     .filter(([pl]) => want(pl) && BOARD_FETCHERS[pl])
@@ -272,6 +272,7 @@ async function main() {
       seconds: Math.round((Date.now() - started) / 1000),
       requests: stats.requests,
       workdayBlocked: workdayState.blocked,
+      workdayGroup: wd.turn, // the next run reads the group after this one
     },
     companies,
     jobs,
