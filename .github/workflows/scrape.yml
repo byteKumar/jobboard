@@ -3,20 +3,23 @@
 #
 # Triggers:
 #   - an outside timer (cron-job.org) calls the workflow_dispatch API every 2 hours: the reliable clock
-#   - GitHub's own schedule below: a backup, since GitHub often runs it hours late or skips it
+#   - GitHub's own schedule below, every 30 minutes: a backup. GitHub runs only some of these and
+#     often late (Nov 23-29 2026: about 1 in 4.5 of the 2-hourly slots, 20 minutes to 2 hours late),
+#     so asking every 30 minutes gives it more chances to fill a gap the timer left.
 #   - pushes to the code or site
-# Whichever arrives second inside 80 minutes of the last update is skipped, so the two clocks
-# don't double the scraping, unless the live site was built from older code: GitHub keeps only
-# one waiting run per group, so a timer run can replace a queued push run and must deploy it.
+# The `fresh` job skips any run within 90 minutes of the last update, so the clocks don't double the
+# scraping and the site still updates about every 2 hours, unless the live site was built from older
+# code: GitHub keeps only one waiting run per group, so a timer run can replace a queued push run and
+# must deploy it. A skipped run ends after the check, without a scrape or a Pages deployment record.
 name: Scrape and deploy
 
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       force:
-        description: Scrape even if the site was updated less than 80 minutes ago
+        description: Scrape even if the site was updated less than 90 minutes ago
         type: boolean
         default: false
   push:
@@ -33,12 +36,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  scrape:
+  fresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.fresh.outputs.skip }}
     steps:
       - name: Skip if the site is already fresh
         id: fresh
@@ -50,37 +52,47 @@ jobs:
           read -r generated live_sha < <(curl -fsSL "$SITE_URL/data/jobs.json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(j.generated||"",j.sha||"none")}catch{console.log(" none")}})') || true
           age=$(( ( $(date +%s) - $(date -d "${generated:-1970-01-01}" +%s) ) / 60 ))
           echo "Live data is $age minutes old (generated ${generated:-never}), built from ${live_sha:-none}; this run is $GITHUB_SHA"
+          # On time, the next run finds the data about 105 minutes old. Past 150, a run was missed:
+          # flag it on the run's page, since GitHub doesn't report a timer that never fires.
+          if [ -n "$generated" ] && [ "$age" -gt 150 ]; then
+            msg="Live data was $age minutes old when this $GITHUB_EVENT_NAME run started, so at least one 2-hour run was missed. If this keeps happening, check the cron-job.org job's history (README, The 2-hour timer)."
+            echo "::warning title=Missed refresh::$msg"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ "$live_sha" != "$GITHUB_SHA" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; echo "Live site runs older code: deploying"
-          elif [ "$age" -lt 80 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Fresh enough: skipping this run"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.fresh.outputs.skip != 'true'
-        uses: actions/checkout@v4
-      - if: steps.fresh.outputs.skip != 'true'
-        uses: actions/setup-node@v4
+          elif [ "$age" -lt 90 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Fresh enough: skipping this run"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
+  scrape:
+    needs: fresh
+    if: needs.fresh.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Classifier tests
-        if: steps.fresh.outputs.skip != 'true'
+      - name: Tests
         run: npm test
       - name: Scrape
-        if: steps.fresh.outputs.skip != 'true'
         env:
           PREV_URL: ${{ vars.SITE_URL && format('{0}/data/jobs.json', vars.SITE_URL) || '' }}
           BUILD_SHA: ${{ github.sha }}
         run: node scraper/run.js
-      - if: steps.fresh.outputs.skip != 'true'
-        uses: actions/configure-pages@v5
-      - if: steps.fresh.outputs.skip != 'true'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       # GitHub sometimes can't see the artifact it just stored ("No artifacts named github-pages"),
       # which failed 2 runs in the first week. Wait and try once more before failing.
       - id: deploy
-        if: steps.fresh.outputs.skip != 'true'
         continue-on-error: true
         uses: actions/deploy-pages@v4
-      - if: steps.fresh.outputs.skip != 'true' && steps.deploy.outcome == 'failure'
+      - if: steps.deploy.outcome == 'failure'
         run: sleep 45
       - id: deploy_retry
-        if: steps.fresh.outputs.skip != 'true' && steps.deploy.outcome == 'failure'
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
