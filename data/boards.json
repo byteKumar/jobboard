@@ -1,11 +1,11 @@
 {
- "generated": "2026-11-23T09:45:11.033Z",
+ "generated": "2026-11-30T18:57:30.001Z",
  "count": {
-  "ashby": 735,
-  "greenhouse": 847,
-  "lever": 314,
+  "ashby": 774,
+  "greenhouse": 898,
+  "lever": 324,
   "oracle": 6,
-  "workday": 1664
+  "workday": 1686
  },
  "boards": [
   {
@@ -72,6 +72,12 @@
    "company": "Adaptive Security",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/adaptivesecurity",
+   "from": "simplify"
+  },
+  {
+   "company": "Aditude",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/aditude",
    "from": "simplify"
   },
   {
@@ -189,6 +195,12 @@
    "from": "simplify"
   },
   {
+   "company": "Amigo AI",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/amigo",
+   "from": "simplify"
+  },
+  {
    "company": "Amplify",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/amplify",
@@ -279,6 +291,12 @@
    "from": "simplify"
   },
   {
+   "company": "Arch",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/arch.co",
+   "from": "simplify"
+  },
+  {
    "company": "Architect Labs",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/architect",
@@ -363,6 +381,12 @@
    "from": "simplify"
   },
   {
+   "company": "Atomic Semi",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/atomicsemi",
+   "from": "simplify"
+  },
+  {
    "company": "Atominvest",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/atominvest",
@@ -423,6 +447,12 @@
    "from": "simplify"
   },
   {
+   "company": "Ayo Semiconductor",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/ayosemi",
+   "from": "simplify"
+  },
+  {
    "company": "Backbone Systems",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/backbone",
@@ -462,6 +492,12 @@
    "company": "Beacon AI",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/beaconai",
+   "from": "simplify"
+  },
+  {
+   "company": "Beacon Software",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/beaconsoftware",
    "from": "simplify"
   },
   {
@@ -573,12 +609,6 @@
    "from": "simplify"
   },
   {
-   "company": "Brightstar.AI",
-   "platform": "ashby",
-   "url": "https://jobs.ashbyhq.com/brightstar-ai",
-   "from": "simplify"
-  },
-  {
    "company": "Build AI",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/build-ai",
@@ -633,6 +663,12 @@
    "from": "simplify"
   },
   {
+   "company": "Chainlink Labs",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/chainlink-labs",
+   "from": "simplify"
+  },
+  {
    "company": "Chalk",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/chalk",
@@ -666,6 +702,12 @@
    "company": "Cheiron",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/cheiron",
+   "from": "simplify"
+  },
+  {
+   "company": "Cherry Technologies",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/withcherry",
    "from": "simplify"
   },
   {
@@ -744,6 +786,12 @@
    "company": "Coder",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/Coder",
+   "from": "simplify"
+  },
+  {
+   "company": "CodeRabbit",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/coderabbit",
    "from": "simplify"
   },
   {
@@ -1065,6 +1113,12 @@
    "from": "simplify"
   },
   {
+   "company": "Egra",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/egra",
+   "from": "simplify"
+  },
+  {
    "company": "Eight Sleep",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/eightsleep",
@@ -1185,6 +1239,12 @@
    "from": "simplify"
   },
   {
+   "company": "EvenUp",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/evenup",
+   "from": "simplify"
+  },
+  {
    "company": "Exa",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/exa",
@@ -1260,6 +1320,12 @@
    "company": "Fellow",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/fellowai",
+   "from": "simplify"
+  },
+  {
+   "company": "Firetiger",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/firetiger",
    "from": "simplify"
   },
   {
@@ -1371,6 +1437,12 @@
    "from": "simplify"
   },
   {
+   "company": "Fractional AI",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/fractional-ai",
+   "from": "simplify"
+  },
+  {
    "company": "Frec Markets, Inc.",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/frec",
@@ -1398,6 +1470,12 @@
    "company": "Fuel Cycle",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/fuel-cycle",
+   "from": "simplify"
+  },
+  {
+   "company": "Fundamental Research Labs",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/fundamentalresearchlabs",
    "from": "simplify"
   },
   {
@@ -1707,6 +1785,18 @@
    "from": "simplify"
   },
   {
+   "company": "Hiive",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/hiive",
+   "from": "simplify"
+  },
+  {
+   "company": "Hilbert",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/hilberts",
+   "from": "simplify"
+  },
+  {
    "company": "Hinge Health",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/hinge-health",
@@ -1875,6 +1965,12 @@
    "from": "simplify"
   },
   {
+   "company": "Inspiration Commerce Group",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/inspiration-commerce-group",
+   "from": "simplify"
+  },
+  {
    "company": "Instil Software Ltd",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/instil",
@@ -1965,6 +2061,12 @@
    "from": "simplify"
   },
   {
+   "company": "Karman Industries",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/Karman%20Industries",
+   "from": "simplify"
+  },
+  {
    "company": "Kastle AI",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/kastle",
@@ -2004,6 +2106,12 @@
    "company": "Kirin",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/kirin",
+   "from": "simplify"
+  },
+  {
+   "company": "Klarity",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/klarity-ai",
    "from": "simplify"
   },
   {
@@ -2097,6 +2205,12 @@
    "from": "simplify"
   },
   {
+   "company": "Latitude.io",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/latitude",
+   "from": "simplify"
+  },
+  {
    "company": "LawDepot",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/lawdepot",
@@ -2130,6 +2244,12 @@
    "company": "Lendable",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/lendable",
+   "from": "simplify"
+  },
+  {
+   "company": "Levels Technologies",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/levels",
    "from": "simplify"
   },
   {
@@ -2271,6 +2391,18 @@
    "from": "simplify"
   },
   {
+   "company": "Lynk",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/Lynk",
+   "from": "simplify"
+  },
+  {
+   "company": "Mach Industries",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/mach",
+   "from": "simplify"
+  },
+  {
    "company": "Mach9",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/mach9",
@@ -2352,6 +2484,12 @@
    "company": "Maxima",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/maxima",
+   "from": "simplify"
+  },
+  {
+   "company": "Maximor AI",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/maximor",
    "from": "simplify"
   },
   {
@@ -2463,6 +2601,12 @@
    "from": "simplify"
   },
   {
+   "company": "MintMCP",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/mintmcp",
+   "from": "simplify"
+  },
+  {
    "company": "Miovision",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/miovision",
@@ -2478,6 +2622,12 @@
    "company": "Mistral AI",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/mistral.ai",
+   "from": "simplify"
+  },
+  {
+   "company": "Mistral AI",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/mtesting.ai",
    "from": "simplify"
   },
   {
@@ -2508,6 +2658,12 @@
    "company": "Morning Consult",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/morningconsult",
+   "from": "simplify"
+  },
+  {
+   "company": "Morris Health Technologies Inc.",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/morrishealthtech",
    "from": "simplify"
   },
   {
@@ -2733,6 +2889,12 @@
    "from": "simplify"
   },
   {
+   "company": "Odin Dynamics, Inc",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/odin-dynamics",
+   "from": "simplify"
+  },
+  {
    "company": "Odys Aviation",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/odys-aviation",
@@ -2913,6 +3075,12 @@
    "from": "simplify"
   },
   {
+   "company": "Parallel Web Systems",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/parallel",
+   "from": "simplify"
+  },
+  {
    "company": "Parasail",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/parasail",
@@ -3063,6 +3231,12 @@
    "from": "simplify"
   },
   {
+   "company": "Plug Technologies",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/plugmotors",
+   "from": "simplify"
+  },
+  {
    "company": "Pluralis Research",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/pluralis-research",
@@ -3168,6 +3342,12 @@
    "company": "Prosper AI",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/prosper-ai",
+   "from": "simplify"
+  },
+  {
+   "company": "Pryzm",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/pryzm",
    "from": "simplify"
   },
   {
@@ -3459,6 +3639,12 @@
    "from": "simplify"
   },
   {
+   "company": "Runna",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/runna",
+   "from": "simplify"
+  },
+  {
    "company": "Runpod",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/runpod",
@@ -3582,12 +3768,6 @@
    "company": "SewerAI",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/sewer-ai",
-   "from": "simplify"
-  },
-  {
-   "company": "Shield AI",
-   "platform": "ashby",
-   "url": "https://jobs.ashbyhq.com/f7d8749a-72d6-407c-bf98-292ea630c73a",
    "from": "simplify"
   },
   {
@@ -3729,6 +3909,12 @@
    "from": "simplify"
   },
   {
+   "company": "Speechmatics",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/speechmatics",
+   "from": "simplify"
+  },
+  {
    "company": "SpruceID",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/spruceid",
@@ -3768,6 +3954,12 @@
    "company": "STRATOS Technologies",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/stratos",
+   "from": "simplify"
+  },
+  {
+   "company": "Strava",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/Strava",
    "from": "simplify"
   },
   {
@@ -4017,6 +4209,12 @@
    "from": "simplify"
   },
   {
+   "company": "Tracer Cloud",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/tracer",
+   "from": "simplify"
+  },
+  {
    "company": "Trading212",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/trading212",
@@ -4191,6 +4389,12 @@
    "from": "simplify"
   },
   {
+   "company": "Veeda AI",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/veeda-labs",
+   "from": "simplify"
+  },
+  {
    "company": "Vega Investment Technologies",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/vega",
@@ -4212,6 +4416,12 @@
    "company": "Verne Robotics",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/verne",
+   "from": "simplify"
+  },
+  {
+   "company": "Verne Robotics",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/Verne%20Robotics",
    "from": "simplify"
   },
   {
@@ -4293,6 +4503,12 @@
    "from": "simplify"
   },
   {
+   "company": "WebAI",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/webai",
+   "from": "simplify"
+  },
+  {
    "company": "WebFX",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/webfx",
@@ -4302,6 +4518,12 @@
    "company": "Western Magnetics",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/westmag",
+   "from": "simplify"
+  },
+  {
+   "company": "WhatNot",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/whatnot",
    "from": "simplify"
   },
   {
@@ -4347,6 +4569,12 @@
    "from": "simplify"
   },
   {
+   "company": "Xona Space Systems",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/xona-space",
+   "from": "simplify"
+  },
+  {
    "company": "Xterra AI",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/xterra%20ai",
@@ -4368,6 +4596,12 @@
    "company": "Zefr",
    "platform": "ashby",
    "url": "https://jobs.ashbyhq.com/zefr",
+   "from": "simplify"
+  },
+  {
+   "company": "Zeit AI (YC S24)",
+   "platform": "ashby",
+   "url": "https://jobs.ashbyhq.com/zeit-ai",
    "from": "simplify"
   },
   {
@@ -4659,6 +4893,12 @@
    "from": "hunt"
   },
   {
+   "company": "Alma",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/alma",
+   "from": "simplify"
+  },
+  {
    "company": "Alpaca",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/alpaca",
@@ -4785,12 +5025,6 @@
    "from": "simplify"
   },
   {
-   "company": "Apera AI",
-   "platform": "greenhouse",
-   "url": "https://job-boards.greenhouse.io/aperaaiinc",
-   "from": "simplify"
-  },
-  {
    "company": "Aperia Technologies",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/aperiatechnologies",
@@ -4803,15 +5037,33 @@
    "from": "simplify"
   },
   {
+   "company": "Applied Intuition",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/appliedintuition",
+   "from": "simplify"
+  },
+  {
    "company": "AppLovin",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/applovin",
    "from": "simplify"
   },
   {
+   "company": "Appodeal",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/appodeal",
+   "from": "simplify"
+  },
+  {
    "company": "Apptronik",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/apptronik",
+   "from": "simplify"
+  },
+  {
+   "company": "AQR Capital Management",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/joblinks",
    "from": "simplify"
   },
   {
@@ -4863,6 +5115,12 @@
    "from": "simplify"
   },
   {
+   "company": "Arine",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/arine",
+   "from": "simplify"
+  },
+  {
    "company": "Arize AI",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/arizeai",
@@ -4884,6 +5142,12 @@
    "company": "Artefact",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/artefactnoram",
+   "from": "simplify"
+  },
+  {
+   "company": "Artefact",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/artefact",
    "from": "simplify"
   },
   {
@@ -4926,6 +5190,12 @@
    "company": "Astronics",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/astronicscorporation",
+   "from": "simplify"
+  },
+  {
+   "company": "Atlas Energy Solutions",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/atlassand",
    "from": "simplify"
   },
   {
@@ -5265,6 +5535,12 @@
    "from": "simplify"
   },
   {
+   "company": "Breeze Airways",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/breezeairways",
+   "from": "simplify"
+  },
+  {
    "company": "Brevium",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/brevium",
@@ -5331,6 +5607,12 @@
    "from": "simplify"
   },
   {
+   "company": "Buyers Edge Platform",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/buyersedgeplatformrecruiting",
+   "from": "simplify"
+  },
+  {
    "company": "C3.ai",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/c3ascend",
@@ -5379,6 +5661,12 @@
    "from": "simplify"
   },
   {
+   "company": "Capital Technology Group",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/capitaltg",
+   "from": "simplify"
+  },
+  {
    "company": "Capstone Investment Advisors",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/capstoneinvestmentadvisors",
@@ -5407,6 +5695,12 @@
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/cargurus",
    "from": "hunt"
+  },
+  {
+   "company": "CarGurus",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/ecjobb",
+   "from": "simplify"
   },
   {
    "company": "CARIAD",
@@ -5574,6 +5868,12 @@
    "company": "Climate Corps",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/cc",
+   "from": "simplify"
+  },
+  {
+   "company": "ClimateAI",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/climateai",
    "from": "simplify"
   },
   {
@@ -5775,9 +6075,21 @@
    "from": "simplify"
   },
   {
+   "company": "Davidson Kempner",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/5364856uhdfnvbkldfnbhrpkdfgbdvtyhro",
+   "from": "simplify"
+  },
+  {
    "company": "DB E.C.O. North America",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/dbeconorthamerica",
+   "from": "simplify"
+  },
+  {
+   "company": "DebtBook",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/debtbook",
    "from": "simplify"
   },
   {
@@ -5796,6 +6108,12 @@
    "company": "Deliveroo",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/deliveroo",
+   "from": "simplify"
+  },
+  {
+   "company": "DEPT",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/dept",
    "from": "simplify"
   },
   {
@@ -5856,6 +6174,12 @@
    "company": "DLR Group",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/dlrgroup",
+   "from": "simplify"
+  },
+  {
+   "company": "DMC Engineering",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/dmcengineering_campus",
    "from": "simplify"
   },
   {
@@ -5937,6 +6261,12 @@
    "from": "simplify"
   },
   {
+   "company": "Dymon Asia Capital",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/dymonasiacapitalsingaporepteltd",
+   "from": "simplify"
+  },
+  {
    "company": "EarnIn",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/earnin",
@@ -6003,6 +6333,12 @@
    "from": "simplify"
   },
   {
+   "company": "Energy Solutions",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/energysolutionsinternships",
+   "from": "simplify"
+  },
+  {
    "company": "EnergyHub",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/energyhub",
@@ -6054,6 +6390,12 @@
    "company": "EQT Corporation",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/eqtcorporation",
+   "from": "simplify"
+  },
+  {
+   "company": "Esri",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/studentprogram",
    "from": "simplify"
   },
   {
@@ -6171,6 +6513,12 @@
    "from": "simplify"
   },
   {
+   "company": "Fervo Energy",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/fervoenergy",
+   "from": "simplify"
+  },
+  {
    "company": "FGS Global",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/fgsglobal",
@@ -6210,6 +6558,12 @@
    "company": "Financial Times",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/financialtimes33",
+   "from": "simplify"
+  },
+  {
+   "company": "Fireworks AI",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/fireworksai",
    "from": "simplify"
   },
   {
@@ -6339,6 +6693,12 @@
    "from": "simplify"
   },
   {
+   "company": "Fuze Health",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/fuzehealth",
+   "from": "simplify"
+  },
+  {
    "company": "Galaxy",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/galaxydigitalservices",
@@ -6456,6 +6816,12 @@
    "company": "Globalization Partners",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/globalizationpartners",
+   "from": "simplify"
+  },
+  {
+   "company": "GlossGenius",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/glossgenius",
    "from": "simplify"
   },
   {
@@ -6789,6 +7155,12 @@
    "from": "simplify"
   },
   {
+   "company": "ICONIQ Capital",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/iconiqhandshake",
+   "from": "simplify"
+  },
+  {
    "company": "ID.me",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/idmeuniversityrecruiting",
@@ -6816,6 +7188,12 @@
    "company": "IEX",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/iex-interns",
+   "from": "simplify"
+  },
+  {
+   "company": "iHerb",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/iherb",
    "from": "simplify"
   },
   {
@@ -6888,6 +7266,12 @@
    "company": "Insomniac Games",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/insomniac",
+   "from": "simplify"
+  },
+  {
+   "company": "Instabase",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/instabase",
    "from": "simplify"
   },
   {
@@ -6972,6 +7356,12 @@
    "company": "iSAM",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/isam",
+   "from": "simplify"
+  },
+  {
+   "company": "ISO New England",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/studentinternships",
    "from": "simplify"
   },
   {
@@ -7185,6 +7575,12 @@
    "from": "simplify"
   },
   {
+   "company": "LetsGetChecked",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/letsgetchecked",
+   "from": "simplify"
+  },
+  {
    "company": "Lexington Medical",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/lexingtonmedical",
@@ -7239,6 +7635,12 @@
    "from": "simplify"
   },
   {
+   "company": "Loop",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/loop",
+   "from": "simplify"
+  },
+  {
    "company": "Lovelytics",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/lovelytics",
@@ -7281,6 +7683,12 @@
    "from": "simplify"
   },
   {
+   "company": "LVT",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/liveviewtechnologiesinc",
+   "from": "simplify"
+  },
+  {
    "company": "M3",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/m3",
@@ -7290,6 +7698,12 @@
    "company": "Mach Industries",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/machindustries",
+   "from": "simplify"
+  },
+  {
+   "company": "MaintainX",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/maintainx",
    "from": "simplify"
   },
   {
@@ -7326,6 +7740,12 @@
    "company": "Marshall Wace",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/mwinternshipprogram",
+   "from": "simplify"
+  },
+  {
+   "company": "MatX",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/matx",
    "from": "simplify"
   },
   {
@@ -7380,6 +7800,12 @@
    "company": "MedElite",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/medelitellc",
+   "from": "simplify"
+  },
+  {
+   "company": "Memphis Meats",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/memphismeats",
    "from": "simplify"
   },
   {
@@ -7929,6 +8355,12 @@
    "from": "simplify"
   },
   {
+   "company": "PatientPoint",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/patientpointinviteonly",
+   "from": "simplify"
+  },
+  {
    "company": "Pattern Data",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/patterndata",
@@ -8085,6 +8517,12 @@
    "from": "simplify"
   },
   {
+   "company": "Postman",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/postman",
+   "from": "simplify"
+  },
+  {
    "company": "Postscript",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/postscript",
@@ -8106,6 +8544,12 @@
    "company": "Premier Automation",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/premierautomation",
+   "from": "simplify"
+  },
+  {
+   "company": "Pretium",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/pretiuminternships2027",
    "from": "simplify"
   },
   {
@@ -8139,9 +8583,21 @@
    "from": "simplify"
   },
   {
+   "company": "Proton",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/proton",
+   "from": "simplify"
+  },
+  {
    "company": "Pure Storage",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/purestorage",
+   "from": "simplify"
+  },
+  {
+   "company": "Qualified Health",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/qualifiedhealth",
    "from": "simplify"
   },
   {
@@ -8211,6 +8667,12 @@
    "from": "simplify"
   },
   {
+   "company": "Reach Financial",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/reach",
+   "from": "simplify"
+  },
+  {
    "company": "Reach3 Insights",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/reach3insights",
@@ -8226,6 +8688,18 @@
    "company": "Real Chemistry",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/realchemistry",
+   "from": "simplify"
+  },
+  {
+   "company": "Realtor.com",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/rdccareers",
+   "from": "simplify"
+  },
+  {
+   "company": "Recidiviz",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/recidiviz",
    "from": "simplify"
   },
   {
@@ -8514,6 +8988,18 @@
    "company": "Sharp Electronics",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/sharpelectronics",
+   "from": "simplify"
+  },
+  {
+   "company": "SHEIN",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/shein",
+   "from": "simplify"
+  },
+  {
+   "company": "Shyft Solutions",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/shyftsolutionsllc",
    "from": "simplify"
   },
   {
@@ -8823,6 +9309,12 @@
    "from": "simplify"
   },
   {
+   "company": "Superbet",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/superbet",
+   "from": "simplify"
+  },
+  {
    "company": "Synack",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/synack",
@@ -8973,9 +9465,15 @@
    "from": "simplify"
   },
   {
-   "company": "Thoughtworks",
+   "company": "Third Bridge Group",
    "platform": "greenhouse",
-   "url": "https://job-boards.greenhouse.io/thoughtworksreferral",
+   "url": "https://job-boards.greenhouse.io/thirdbridge",
+   "from": "simplify"
+  },
+  {
+   "company": "Threatlocker",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/threatlocker",
    "from": "simplify"
   },
   {
@@ -9141,6 +9639,12 @@
    "from": "simplify"
   },
   {
+   "company": "Underdog Fantasy",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/underdogfantasy",
+   "from": "simplify"
+  },
+  {
    "company": "University of Virginia Investment Management Company (UVIMCO)",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/uvimco",
@@ -9159,6 +9663,12 @@
    "from": "hunt"
   },
   {
+   "company": "Uplifter",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/uplifter",
+   "from": "simplify"
+  },
+  {
    "company": "Upstart",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/upstart",
@@ -9174,6 +9684,12 @@
    "company": "USAFacts",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/usafacts",
+   "from": "simplify"
+  },
+  {
+   "company": "Vailexa",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/vailexa",
    "from": "simplify"
   },
   {
@@ -9279,6 +9795,12 @@
    "from": "simplify"
   },
   {
+   "company": "Visier Solutions",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/visiersolutionsinc",
+   "from": "simplify"
+  },
+  {
    "company": "Vmax",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/vmax",
@@ -9339,6 +9861,12 @@
    "from": "simplify"
   },
   {
+   "company": "Wheely",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/wheely",
+   "from": "simplify"
+  },
+  {
    "company": "WhiteWater Midstream",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/whitewatermidstream",
@@ -9360,6 +9888,18 @@
    "company": "Winton",
    "platform": "greenhouse",
    "url": "https://job-boards.greenhouse.io/winton",
+   "from": "simplify"
+  },
+  {
+   "company": "Withum",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/withumsmithbrown",
+   "from": "simplify"
+  },
+  {
+   "company": "Withum",
+   "platform": "greenhouse",
+   "url": "https://job-boards.greenhouse.io/campusopportunities",
    "from": "simplify"
   },
   {
@@ -9567,6 +10107,12 @@
    "from": "simplify"
   },
   {
+   "company": "Aircall",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/aircall",
+   "from": "simplify"
+  },
+  {
    "company": "Aledade",
    "platform": "lever",
    "url": "https://jobs.lever.co/aledade",
@@ -9666,6 +10212,12 @@
    "company": "Atom Computing",
    "platform": "lever",
    "url": "https://jobs.lever.co/atomcomputing",
+   "from": "simplify"
+  },
+  {
+   "company": "Autoroboto",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/autoroboto",
    "from": "simplify"
   },
   {
@@ -9780,6 +10332,12 @@
    "company": "Callan",
    "platform": "lever",
    "url": "https://jobs.lever.co/callan",
+   "from": "simplify"
+  },
+  {
+   "company": "CALSTART",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/calstart",
    "from": "simplify"
   },
   {
@@ -10266,6 +10824,12 @@
    "company": "Immuta",
    "platform": "lever",
    "url": "https://jobs.lever.co/immuta",
+   "from": "simplify"
+  },
+  {
+   "company": "Inductive Automation",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/inductiveautomation",
    "from": "simplify"
   },
   {
@@ -10827,9 +11391,21 @@
    "from": "simplify"
   },
   {
+   "company": "Reach Labs",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/reachpower",
+   "from": "simplify"
+  },
+  {
    "company": "Regal",
    "platform": "lever",
    "url": "https://jobs.lever.co/regal.ai",
+   "from": "simplify"
+  },
+  {
+   "company": "Regal",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/regalvoice",
    "from": "simplify"
   },
   {
@@ -10926,6 +11502,12 @@
    "company": "SEP",
    "platform": "lever",
    "url": "https://jobs.lever.co/sep",
+   "from": "simplify"
+  },
+  {
+   "company": "ServiceRocket",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/servicerocket",
    "from": "simplify"
   },
   {
@@ -11073,6 +11655,18 @@
    "from": "simplify"
   },
   {
+   "company": "Syntronic",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/syntronic",
+   "from": "simplify"
+  },
+  {
+   "company": "TalentWerx",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/talentwerx.io",
+   "from": "simplify"
+  },
+  {
    "company": "TeamSnap",
    "platform": "lever",
    "url": "https://jobs.lever.co/teamsnap",
@@ -11154,6 +11748,12 @@
    "company": "TreviPay",
    "platform": "lever",
    "url": "https://jobs.lever.co/trevipay",
+   "from": "simplify"
+  },
+  {
+   "company": "Trio",
+   "platform": "lever",
+   "url": "https://jobs.lever.co/trio",
    "from": "simplify"
   },
   {
@@ -11904,6 +12504,12 @@
    "company": "American Electric Power",
    "platform": "workday",
    "url": "https://aep.wd1.myworkdayjobs.com/AEPCareerSite",
+   "from": "simplify"
+  },
+  {
+   "company": "American Express Global Business Travel",
+   "platform": "workday",
+   "url": "https://travelhrportal.wd1.myworkdayjobs.com/jobs",
    "from": "simplify"
   },
   {
@@ -12825,6 +13431,12 @@
    "from": "simplify"
   },
   {
+   "company": "Blue Cross Blue Shield of Massachusetts",
+   "platform": "workday",
+   "url": "https://bcbsma.wd5.myworkdayjobs.com/bcbsma",
+   "from": "simplify"
+  },
+  {
    "company": "Blue Cross of Idaho",
    "platform": "workday",
    "url": "https://bcidaho.wd5.myworkdayjobs.com/BCI",
@@ -13353,6 +13965,12 @@
    "from": "simplify"
   },
   {
+   "company": "Carpenter Technology",
+   "platform": "workday",
+   "url": "https://cartech.wd5.myworkdayjobs.com/CTCExternal",
+   "from": "simplify"
+  },
+  {
    "company": "Carrier Global",
    "platform": "workday",
    "url": "https://carrier.wd5.myworkdayjobs.com/jobs",
@@ -13713,6 +14331,12 @@
    "from": "simplify"
   },
   {
+   "company": "City Utilities of Springfield",
+   "platform": "workday",
+   "url": "https://cityutilities.wd5.myworkdayjobs.com/Careers",
+   "from": "simplify"
+  },
+  {
    "company": "Clairo",
    "platform": "workday",
    "url": "https://clarioclinical.wd1.myworkdayjobs.com/clarioclinical_careers",
@@ -13746,6 +14370,12 @@
    "company": "Clearwater Analytics",
    "platform": "workday",
    "url": "https://clearwateranalytics.wd1.myworkdayjobs.com/Clearwater_Analytics_Careers",
+   "from": "simplify"
+  },
+  {
+   "company": "Clemson University",
+   "platform": "workday",
+   "url": "https://clemson.wd12.myworkdayjobs.com/Clemson_Careers",
    "from": "simplify"
   },
   {
@@ -13824,6 +14454,12 @@
    "company": "Collectors",
    "platform": "workday",
    "url": "https://collectorsuniverse.wd1.myworkdayjobs.com/collectors",
+   "from": "simplify"
+  },
+  {
+   "company": "Colliers",
+   "platform": "workday",
+   "url": "https://colliers.wd3.myworkdayjobs.com/Colliers-External-Career-Site",
    "from": "simplify"
   },
   {
@@ -14487,6 +15123,12 @@
    "from": "simplify"
   },
   {
+   "company": "DS Smith",
+   "platform": "workday",
+   "url": "https://dssmith.wd3.myworkdayjobs.com/careers",
+   "from": "simplify"
+  },
+  {
    "company": "DuBois Chemicals",
    "platform": "workday",
    "url": "https://duboischemicals.wd1.myworkdayjobs.com/external",
@@ -14820,6 +15462,12 @@
    "company": "Euronext",
    "platform": "workday",
    "url": "https://hrhub.wd3.myworkdayjobs.com/Euronext_Career_Page",
+   "from": "simplify"
+  },
+  {
+   "company": "European Tour Group",
+   "platform": "workday",
+   "url": "https://europeantour.wd3.myworkdayjobs.com/europeantour",
    "from": "simplify"
   },
   {
@@ -15993,6 +16641,12 @@
    "from": "simplify"
   },
   {
+   "company": "iA Financial Group",
+   "platform": "workday",
+   "url": "https://ia.wd3.myworkdayjobs.com/Professional",
+   "from": "simplify"
+  },
+  {
    "company": "IAG Loyalty",
    "platform": "workday",
    "url": "https://iagloyalty.wd3.myworkdayjobs.com/iagloyalty",
@@ -17025,6 +17679,12 @@
    "from": "simplify"
   },
   {
+   "company": "Lyreco",
+   "platform": "workday",
+   "url": "https://lyreco.wd3.myworkdayjobs.com/Lyreco_Careers",
+   "from": "simplify"
+  },
+  {
    "company": "Lyten",
    "platform": "workday",
    "url": "https://lyten.wd503.myworkdayjobs.com/Lyten_External_Career_Site",
@@ -17436,6 +18096,12 @@
    "company": "Miami University",
    "platform": "workday",
    "url": "https://miamioh.wd5.myworkdayjobs.com/miamioh-staff",
+   "from": "simplify"
+  },
+  {
+   "company": "Michaels Stores",
+   "platform": "workday",
+   "url": "https://michaels.wd5.myworkdayjobs.com/external",
    "from": "simplify"
   },
   {
@@ -18093,6 +18759,12 @@
    "from": "simplify"
   },
   {
+   "company": "ODL",
+   "platform": "workday",
+   "url": "https://odl.wd5.myworkdayjobs.com/odl",
+   "from": "simplify"
+  },
+  {
    "company": "Ohio State University",
    "platform": "workday",
    "url": "https://osu.wd1.myworkdayjobs.com/OSUCareers",
@@ -18333,6 +19005,12 @@
    "from": "simplify"
   },
   {
+   "company": "PayPal",
+   "platform": "workday",
+   "url": "https://paypal.wd1.myworkdayjobs.com/jobs",
+   "from": "simplify"
+  },
+  {
    "company": "PEAK6",
    "platform": "workday",
    "url": "https://peak6group.wd1.myworkdayjobs.com/CapMan",
@@ -18480,6 +19158,12 @@
    "company": "PJT Partners",
    "platform": "workday",
    "url": "https://pjtpartners.wd1.myworkdayjobs.com/Careers",
+   "from": "simplify"
+  },
+  {
+   "company": "Plains All American Pipeline",
+   "platform": "workday",
+   "url": "https://plains.wd1.myworkdayjobs.com/plains",
    "from": "simplify"
   },
   {
@@ -18963,9 +19647,21 @@
    "from": "simplify"
   },
   {
+   "company": "Resurgent Capital Services",
+   "platform": "workday",
+   "url": "https://resurgent.wd1.myworkdayjobs.com/resurgent",
+   "from": "simplify"
+  },
+  {
    "company": "Revantage Corporate Services",
    "platform": "workday",
    "url": "https://revantage.wd1.myworkdayjobs.com/Revantage",
+   "from": "simplify"
+  },
+  {
+   "company": "Revelyst",
+   "platform": "workday",
+   "url": "https://revelyst.wd1.myworkdayjobs.com/EXTERNAL_REVELYST",
    "from": "simplify"
   },
   {
@@ -19428,6 +20124,12 @@
    "company": "Sentry Insurance",
    "platform": "workday",
    "url": "https://sentryinsurance.wd1.myworkdayjobs.com/SentryCareers",
+   "from": "simplify"
+  },
+  {
+   "company": "Servco",
+   "platform": "workday",
+   "url": "https://servco.wd5.myworkdayjobs.com/Servco_Careers",
    "from": "simplify"
   },
   {
@@ -20247,6 +20949,12 @@
    "from": "simplify"
   },
   {
+   "company": "The North Face",
+   "platform": "workday",
+   "url": "https://vfc.wd5.myworkdayjobs.com/northface_careers",
+   "from": "simplify"
+  },
+  {
    "company": "The Toro Company",
    "platform": "workday",
    "url": "https://ttc.wd1.myworkdayjobs.com/Toro_External_Careers",
@@ -20463,6 +21171,12 @@
    "from": "simplify"
   },
   {
+   "company": "Trinzic",
+   "platform": "workday",
+   "url": "https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers",
+   "from": "simplify"
+  },
+  {
    "company": "TRIUMF",
    "platform": "workday",
    "url": "https://triumf.wd10.myworkdayjobs.com/careers-at-triumf-job-postings",
@@ -20490,6 +21204,12 @@
    "company": "TSC",
    "platform": "workday",
    "url": "https://tsc.wd12.myworkdayjobs.com/TSC-Careers",
+   "from": "simplify"
+  },
+  {
+   "company": "TTM Technologies",
+   "platform": "workday",
+   "url": "https://ttmtech.wd5.myworkdayjobs.com/jobs",
    "from": "simplify"
   },
   {
@@ -20721,6 +21441,12 @@
    "from": "simplify"
   },
   {
+   "company": "University of Pennsylvania",
+   "platform": "workday",
+   "url": "https://upenn.wd1.myworkdayjobs.com/PSOM",
+   "from": "simplify"
+  },
+  {
    "company": "University of Rochester",
    "platform": "workday",
    "url": "https://rochester.wd5.myworkdayjobs.com/UR_Staff",
@@ -20850,6 +21576,12 @@
    "company": "Vanguard",
    "platform": "workday",
    "url": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external",
+   "from": "simplify"
+  },
+  {
+   "company": "Vantiva",
+   "platform": "workday",
+   "url": "https://vantiva.wd103.myworkdayjobs.com/vantiva",
    "from": "simplify"
   },
   {
