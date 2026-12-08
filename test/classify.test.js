@@ -129,13 +129,30 @@ test('gig and non-software titles are dropped', () => {
   for (const t of ['Earn $70 Recording Videos at Home for AI', 'Radiologist - AI Research Participants', 'Ground Loads Engineer, Air Vehicles', 'Freelance Writer - AI Training'])
     assert.deepEqual(fieldsOf(t), [], t);
   assert.deepEqual(fieldsOf('Silicon Design Engineer'), []);
-  for (const t of ['Vehicle Fluids Engineer I', 'CMM Programmer (Starship)', 'Product Design Engineer (Early Career)', 'New Grad 2027 - Certification Engineer I', 'Applications Engineer'])
+  for (const t of ['Sr. Electrical Engineer, Data Center Infrastructure', 'Mechanical Engineer, Data Center Infrastructure', 'Mechanical Engineer - AI Rack Scale Systems', 'Hardware Engineer, ML Infrastructure'])
+    assert.deepEqual(fieldsOf(t), [], t);
+  assert.ok(fieldsOf('Test Engineer, Software Infrastructure').length > 0);
+  assert.ok(fieldsOf('Intermediate Test Engineer, E-commerce').length > 0);
+  assert.ok(fieldsOf('Hardware Engineer, ML Compiler Software').length > 0);
+  for (const t of ['Vehicle Fluids Engineer I', 'CMM Programmer (Starship)', 'Product Design Engineer (Early Career)', 'New Grad 2027 - Certification Engineer I', 'Field Applications Engineer'])
     assert.deepEqual(fieldsOf(t), [], t);
   assert.deepEqual(fieldsOf('Software Applications Engineer'), ['swe']);
+  assert.deepEqual(fieldsOf('Applications Engineer, Level 3'), ['swe']);
   assert.equal(clearanceOf('Employee Polygraph Protection Act (EPPA) Poster'), false);
   assert.equal(clearanceOf('Requires TS/SCI with full-scope polygraph'), true);
 });
 
 test('US towns that share a name with foreign cities stay US', () => {
   for (const l of ['Lima, OH', 'Athens, GA', 'Valencia, CA', 'Cairo, IL', 'Peru, IN', 'Naperville, IL']) assert.equal(countryOf(l), 'us', l);
+});
+
+import { ashbySalary } from '../scraper/fetchers.js';
+test('Ashby pay periods', () => {
+  const pay = (interval, minValue, maxValue) => ashbySalary({ summaryComponents: [{ compensationType: 'Salary', currencyCode: 'USD', interval, minValue, maxValue }] });
+  assert.deepEqual(pay('1 YEAR', 150000, 200000), [150, 200]);
+  assert.deepEqual(pay('1 HOUR', 40, 50), [83, 104]);
+  assert.deepEqual(pay('1 DAY', 300, 400), [78, 104]); // Coco Robotics intern, was read as $624k
+  assert.deepEqual(pay('1 MONTH', 8000, 9000), [96, 108]);
+  assert.deepEqual(pay('1 YEAR', 30, 35), [62, 73]); // hourly typed into a yearly field
+  assert.deepEqual(pay('1 YEAR', 850000, 1100000), [850, 1100]); // real OpenAI band
 });

@@ -30,12 +30,16 @@ async function greenhouse(b) {
   }));
 }
 
-function ashbySalary(c) {
+// Ashby pay period -> multiplier to a year, in thousands of dollars.
+const ASHBY_PERIOD = { HOUR: 2.08, DAY: 0.26, WEEK: 0.052, MONTH: 0.012, YEAR: 0.001 };
+
+/** [minK, maxK] yearly USD from Ashby's compensation, or null. Exported for tests. */
+export function ashbySalary(c) {
   const s = (c?.summaryComponents || []).find((x) => x.compensationType === 'Salary' && x.currencyCode === 'USD');
   if (!s || !s.minValue) return null;
+  const period = Object.keys(ASHBY_PERIOD).find((p) => new RegExp(p, 'i').test(s.interval || '')) || 'YEAR';
   // Some employers type an hourly rate into a yearly field ("$30 - $35 / 1 YEAR").
-  const hourly = /HOUR/i.test(s.interval) || (s.minValue >= 10 && s.minValue < 500);
-  const k = hourly ? 2.08 : 0.001; // -> yearly, in thousands
+  const k = period === 'YEAR' && s.minValue >= 10 && s.minValue < 500 ? ASHBY_PERIOD.HOUR : ASHBY_PERIOD[period];
   const out = [Math.round(s.minValue * k), Math.round((s.maxValue || s.minValue) * k)];
   return out[0] >= 15 && out[1] <= 2000 ? out : null;
 }

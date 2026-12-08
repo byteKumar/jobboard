@@ -29,6 +29,7 @@ const want = (s) => !SOURCES || SOURCES.has(s);
 const NOW = Date.now();
 const sec = (iso) => (iso ? Math.floor(Date.parse(iso) / 1000) || null : null);
 
+const PLACEHOLDER_LOC = /^\s*(\d+\s+locations?|multiple locations|various locations|several locations)\s*$/i;
 const SOURCE_RANK = { greenhouse: 0, ashby: 0, lever: 0, workday: 0, oracle: 0, simplify: 1, early_career_radar: 2, speedyapply: 3, hn: 4 };
 
 async function loadPrev() {
@@ -201,7 +202,12 @@ async function main() {
     try {
       const full = await fetchDetail(k.p);
       k.p.description = full.description || '';
-      if (full.location && !k.p.location) k.p.location = full.location;
+      // "6 Locations" is a Workday list placeholder: the detail page has the real cities.
+      if (full.location && (!k.p.location || PLACEHOLDER_LOC.test(k.p.location))) {
+        k.p.location = full.location;
+        k.co = countryOf(full.location) ?? k.co;
+        if (k.co === 'other') k.drop = true;
+      }
       detailOk++;
     } catch {
       /* keep title-only tags */
@@ -211,7 +217,8 @@ async function main() {
 
   /* ---- build records ---- */
   const jobs = [];
-  for (const { p, fl, co, firstSeen } of unique) {
+  for (const { p, fl, co, firstSeen, drop } of unique) {
+    if (drop) continue;
     const old = prevById.get(p.id);
     const tags = p.description ? tagFromText(p) : hasTags(old) ? { y: old.y, s: old.s, sp: old.sp, cl: old.cl, k: old.k, e: 1 } : tagFromText(p);
     jobs.push({
