@@ -156,3 +156,17 @@ test('Ashby pay periods', () => {
   assert.deepEqual(pay('1 YEAR', 30, 35), [62, 73]); // hourly typed into a yearly field
   assert.deepEqual(pay('1 YEAR', 850000, 1100000), [850, 1100]); // real OpenAI band
 });
+
+test('export control and "not able to sponsor" (Dec 15 batch)', () => {
+  assert.equal(sponsorshipOf('We are not able to sponsor visas for this role'), 'no');
+  assert.equal(sponsorshipOf("We're not able to offer visa sponsorship"), 'no');
+  assert.equal(sponsorshipOf('We are able to sponsor visas for this role'), 'yes');
+  for (const t of [
+    'ITAR REQUIREMENTS: To conform to U.S. Government export regulations, applicant must be a (i) U.S. citizen or national',
+    'employment is contingent upon the candidate\'s ability to access all applicable export-controlled information without additional export licensing',
+    'subject to export control restrictions by the Department of Energy under 10 CFR Part 810',
+    'must be a U.S. Person as defined by ITAR',
+  ]) assert.equal(clearanceOf(t), true, t);
+  assert.equal(clearanceOf('This role may require compliance with export control laws.'), false);
+  assert.equal(clearanceOf('We comply with all applicable export control and sanctions laws.'), false);
+});

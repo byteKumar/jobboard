@@ -147,6 +147,7 @@ export function salaryOf(text) {
 
 // Refusal phrases come from hunt's screen.js, which was tuned on real postings.
 const REFUSALS = [
+  /\b(?:not|n['’]t)\s+(?:be\s+)?able\s+to\s+(?:offer|provide|support|sponsor)\b/i, // "We are not able to sponsor visas" (Roku)
   /(?:not|unable to|cannot|can ?not|won['’]?t|will not|do(?:es)? not|are not able to)\s+(?:be\s+able\s+to\s+)?(?:offer|provide|support|sponsor)\s+(?:any\s+)?(?:employment\s+|work\s+|immigration\s+|h-?1b\s+)?(?:visa\s+)?(?:sponsorship|sponsor)/i,
   /(?:not|unable to|cannot|won['’]?t|will not|do(?:es)? not)\s+sponsor/i,
   /not\s+(?:be\s+)?eligible\s+for\s+(?:\w+\s+){0,3}(?:visa|immigration|h-?1b)?\s*sponsorship/i,
@@ -159,6 +160,9 @@ const REFUSALS = [
   /\bmay\s+not\s+be\s+able\s+to\s+(?:employ|hire|support|sponsor|offer|provide)[^\n]{0,200}?(?:sponsorship|h-?1b|visa)/i, // spans "U.S." periods
 ];
 const OFFERS = /(?:visa|h-?1b|immigration)\s+sponsorship\s+(?:is\s+)?(?:available|provided|offered|supported)|(?:we|will|can|able to|happy to|open to)\s+(?:provide\s+|offer\s+)?sponsor(?:ship)?\s+(?:visas?|h-?1b|work)|sponsorship\s+(?:is\s+)?available|offers?\s+(?:visa\s+|h-?1b\s+)?sponsorship/i;
+// Export control that needs U.S.-person status (SpaceX, Planet, Relativity, Kairos Power). Not generic
+// "comply with export control laws" boilerplate.
+const EXPORT_CONTROL = /\bITAR\b|\bU\.?\s?S\.?\s+persons?\b|export[- ]controlled\s+(?:information|data|technology|items)|10\s+CFR\s+(?:Part\s+)?810|export\s+regulations,?\s+(?:the\s+)?applicant\s+must/i;
 const CLEARANCE = /\b(security clearance|secret clearance|top secret|ts\/sci|ts\/ sci|clearance (is )?required|active clearance|dod clearance|public trust clearance|(?:ci|full[- ]scope|lifestyle) polygraph|polygraph (?:exam|examination|is required|required)|u\.?\s?s\.?\s+citizen(ship)?\s+(is\s+)?(required|is a requirement)|must\s+(be\s+)?(a\s+)?u\.?\s?s\.?\s+citizens?|requires?\s+u\.?\s?s\.?\s+citizenship|only u\.?s\.? citizens)/i;
 
 /** 'yes' | 'no' | null from the posting text and any list flag. */
@@ -172,7 +176,8 @@ export function sponsorshipOf(text, listFlag = '') {
 }
 
 export function clearanceOf(text, listFlag = '') {
-  return /citizenship/i.test(listFlag) || CLEARANCE.test(String(text || ''));
+  const t = String(text || '');
+  return /citizenship/i.test(listFlag) || CLEARANCE.test(t) || EXPORT_CONTROL.test(t);
 }
 
 /* ---------------- skills (for search only) ---------------- */
